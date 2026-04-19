@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Prashi Care | Home Healthcare Mumbai</title>
+    <meta name="description" content="See Prashi Care's home healthcare team in action — ICU setups, nursing care, elderly care, and equipment delivery across Mumbai and Palghar.">
+    <link rel="canonical" href="https://prashicare.com/gallery.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/shared.css">
+    <style>
+        .masonry { columns: 1; gap: 1.25rem; }
+        @media(min-width:640px){ .masonry { columns: 2; } }
+        @media(min-width:1024px){ .masonry { columns: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1.25rem; }
+        #lightbox { position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; display:none; align-items:center; justify-content:center; padding:2rem; }
+        #lightbox.open { display:flex; }
+        #lightbox img { max-width:90vw; max-height:85vh; object-fit:contain; border-radius:1rem; }
+        #lightbox-close { position:absolute; top:1.5rem; right:1.5rem; color:white; font-size:2rem; cursor:pointer; background:rgba(255,255,255,0.1); width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased overflow-x-hidden">
+<div id="sos-root"></div>
+<div id="nav-root" style="margin-top:34px"></div>
+
+<section class="page-hero">
+    <div class="page-hero-dot"></div>
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+        <div class="breadcrumb justify-center mb-6"><a href="../index.html">Home</a><span>›</span><span class="text-white">Gallery</span></div>
+        <span class="section-label text-pink-400 mb-3">Our Work</span>
+        <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mt-3 mb-5">Care in Action</h1>
+        <p class="text-gray-300 text-lg max-w-2xl mx-auto">A glimpse into our team's daily work — setting up home ICUs, delivering equipment, and caring for patients across Mumbai.</p>
+    </div>
+</section>
+
+<!-- GALLERY FILTERS -->
+<section class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-wrap gap-2 mb-10 justify-center" data-aos="fade-up">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="icu">ICU Setup</button>
+            <button class="filter-btn" data-filter="nursing">Nursing Care</button>
+            <button class="filter-btn" data-filter="equipment">Equipment</button>
+            <button class="filter-btn" data-filter="team">Our Team</button>
+        </div>
+        <style>.filter-btn{padding:.4rem 1rem;border-radius:9999px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;border:1.5px solid #e5e7eb;color:#6b7280;background:white}.filter-btn.active,.filter-btn:hover{background:#1e40af;color:white;border-color:#1e40af}</style>
+
+        <!-- Masonry Grid — uses placeholder images with color gradients + icons -->
+        <div class="masonry" id="gallery-grid">
+            <div class="masonry-item gallery-item" data-category="icu" data-aos="fade-up">
+                <div class="w-full h-64 bg-gradient-to-br from-blue-200 to-blue-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-lungs text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">ICU Setup at Home</p></div>
+                </div>
+            </div>
+            <div class="masonry-item gallery-item" data-category="nursing" data-aos="fade-up" data-aos-delay="50">
+                <div class="w-full h-48 bg-gradient-to-br from-pink-200 to-pink-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-user-nurse text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">Critical Care Nursing</p></div>
+                </div>
+            </div>
+            <div class="masonry-item gallery-item" data-category="equipment" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-full h-56 bg-gradient-to-br from-yellow-200 to-yellow-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-truck-medical text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">Equipment Delivery</p></div>
+                </div>
+            </div>
+            <div class="masonry-item gallery-item" data-category="team" data-aos="fade-up" data-aos-delay="0">
+                <div class="w-full h-72 bg-gradient-to-br from-purple-200 to-purple-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-people-group text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">Our Care Team</p></div>
+                </div>
+            </div>
+            <div class="masonry-item gallery-item" data-category="icu" data-aos="fade-up" data-aos-delay="50">
+                <div class="w-full h-52 bg-gradient-to-br from-blue-300 to-indigo-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-heart-pulse text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">Vitals Monitoring</p></div>
+                </div>
+            </div>
+            <div class="masonry-item gallery-item" data-category="nursing" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-full h-60 bg-gradient-to-br from-rose-200 to-rose-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-syringe text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">IV Therapy at Home</p></div>
+                </div>
+            </div>
+            <div class="masonry-item gallery-item" data-category="equipment" data-aos="fade-up" data-aos-delay="0">
+                <div class="w-full h-48 bg-gradient-to-br from-green-200 to-green-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-wind text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">Oxygen Concentrator</p></div>
+                </div>
+            </div>
+            <div class="masonry-item gallery-item" data-category="nursing" data-aos="fade-up" data-aos-delay="50">
+                <div class="w-full h-64 bg-gradient-to-br from-teal-200 to-teal-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-person-cane text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">Elderly Care Session</p></div>
+                </div>
+            </div>
+            <div class="masonry-item gallery-item" data-category="team" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-full h-56 bg-gradient-to-br from-orange-200 to-orange-400 flex items-center justify-center rounded-xl cursor-pointer hover:opacity-90 transition">
+                    <div class="text-center text-white"><i class="fas fa-hand-holding-heart text-5xl mb-3 opacity-60"></i><p class="text-sm font-bold opacity-80">Family-Centred Care</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload notice -->
+        <div class="text-center mt-12 p-8 bg-white border-2 border-dashed border-gray-200 rounded-2xl" data-aos="fade-up">
+            <i class="fas fa-images text-3xl text-gray-300 mb-3"></i>
+            <p class="text-gray-500 text-sm font-500 mb-2">Replace the placeholder cards above with your real photos!</p>
+            <p class="text-xs text-gray-400">Add <code class="bg-gray-100 px-1 rounded">image1.jpg</code>, <code class="bg-gray-100 px-1 rounded">image2.jpg</code> etc. to your project folder, then update the src attributes in gallery.html.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="py-14 bg-white border-t border-gray-100">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" data-aos="fade-up">
+            <div><div class="stat-number" data-target="500" data-suffix="+">0</div><div class="stat-label">Patients Cared For</div></div>
+            <div><div class="stat-number" data-target="50" data-suffix="+">0</div><div class="stat-label">ICU Home Setups</div></div>
+            <div><div class="stat-number" data-target="200" data-suffix="+">0</div><div class="stat-label">Equipment Rentals</div></div>
+            <div><div class="stat-number" data-target="5" data-suffix=" yrs">0</div><div class="stat-label">Years of Service</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- SHARE CTA -->
+<section class="py-16 bg-gray-50 border-t border-gray-100">
+    <div class="max-w-2xl mx-auto px-4 text-center" data-aos="zoom-in">
+        <h2 class="font-serif text-2xl font-bold text-gray-900 mb-3">Have a Story to Share?</h2>
+        <p class="text-gray-500 text-sm mb-6">If Prashi Care has made a difference in your family's life, we'd be honoured to hear from you — and share your story (with your permission).</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="https://wa.me/917387124518" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-green-500 text-white font-bold px-6 py-2.5 rounded-full hover:bg-green-600 transition text-sm"><i class="fab fa-whatsapp"></i> Share on WhatsApp</a>
+            <a href="mailto:prashicare@gmail.com" class="inline-flex items-center gap-2 btn-outline text-sm px-6 py-2.5"><i class="fas fa-envelope"></i> Email Your Story</a>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 bg-gray-50 border-t border-gray-100">
+    <div class="max-w-2xl mx-auto px-4 text-center" data-aos="zoom-in">
+        <h2 class="font-serif text-2xl font-bold text-gray-900 mb-3">Our's Resources & Information</h2>
+        <p class="text-gray-500 text-sm mb-6">If Prashi Care has made a difference in your family's life, here is some graphical information about the company. You can download the files below to easily share our services with your friends and family.</p>
+        
+        <div class="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+            <a href="../asset/Prashi_care_card.jpeg" download="Prashi_Care_Company_Card.jpeg" class="inline-flex items-center justify-center gap-2 bg-slate-800 text-white font-bold px-6 py-2.5 rounded-full hover:bg-slate-900 transition shadow-sm text-sm">
+                <i class="fas fa-id-card"></i> Download Company Card
+            </a>
+            
+            <a href="../asset/Prashi_Care_Poster.jpeg" download="Prashi_Care_Pamphlet.jpeg" class="inline-flex items-center justify-center gap-2 bg-slate-800 text-white font-bold px-6 py-2.5 rounded-full hover:bg-slate-900 transition shadow-sm text-sm">
+                <i class="fas fa-file-download"></i> Download Poster
+            </a>
+        </div>
+    </section>
+    
+    <div id="footer-root"></div>
+    <div id="whatsapp-root"></div>
+    <div id="chatbot-root"></div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/accessibility.js"></script>
+    <script src="../js/translations.js"></script>
+    <script>
+        initSharedComponents('gallery');
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const f = btn.dataset.filter;
+                    document.querySelectorAll('.masonry-item').forEach(item => {
+                        item.style.display = (f === 'all' || item.dataset.category === f) ? '' : 'none';
+                    });
+                });
+            });
+        });
+    </script>
+    </body>
+    </html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Feedback | Prashi Care</title>
+    <meta name="description" content="Share your experience with Prashi Care. Reviews are verified by admin before publishing on our website.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <style>
+        #feedback-page-form .form-label {
+            color: #374151;
+        }
+        #feedback-page-form .form-input,
+        #feedback-page-form input.form-input,
+        #feedback-page-form textarea.form-input,
+        #feedback-page-form select.form-input {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #111827;
+            -webkit-text-fill-color: #111827;
+            caret-color: #111827;
+        }
+        #feedback-page-form .form-input::placeholder {
+            color: #6b7280;
+            opacity: 0.65;
+        }
+        #feedback-page-form select.form-input option {
+            color: #111827;
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased overflow-x-hidden bg-gray-50">
+    <div id="sos-root"></div>
+    <div id="nav-root" class="mt-[34px]"></div>
+
+    <main class="py-16 md:py-20">
+        <section class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-10" data-aos="fade-down">
+                <span class="section-label text-pink-500">Your Experience Matters</span>
+                <h1 class="font-serif text-3xl md:text-4xl font-bold text-gray-900 mt-2">Share Your Feedback</h1>
+                <p class="text-gray-500 mt-3">Every feedback goes to admin review first. Only approved reviews are published on the website.</p>
+            </div>
+
+            <div class="bg-white border border-gray-100 rounded-3xl shadow-sm p-6 md:p-8" data-aos="fade-up">
+                <form id="feedback-page-form" name="feedback-approval" method="POST" action="/pages/feedback-success.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                    <input type="hidden" name="form-name" value="feedback-approval">
+                    <input type="hidden" name="source" value="feedback-page">
+                    <input type="hidden" id="page-status" name="status" value="pending">
+                    <input type="hidden" id="page-date" name="date" value="">
+                    <!-- Honeypot field for spam protection -->
+                    <p class="hidden">
+                        <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+                    </p>
+                    <div class="mb-6">
+                        <label class="form-label text-gray-800">Rating *</label>
+                        <div class="flex items-center gap-2 mt-2" id="page-stars" role="radiogroup" aria-label="Feedback rating">
+                            <button type="button" class="text-3xl text-gray-300 hover:text-yellow-500 transition" data-star="1" aria-label="1 star">★</button>
+                            <button type="button" class="text-3xl text-gray-300 hover:text-yellow-500 transition" data-star="2" aria-label="2 stars">★</button>
+                            <button type="button" class="text-3xl text-gray-300 hover:text-yellow-500 transition" data-star="3" aria-label="3 stars">★</button>
+                            <button type="button" class="text-3xl text-gray-300 hover:text-yellow-500 transition" data-star="4" aria-label="4 stars">★</button>
+                            <button type="button" class="text-3xl text-gray-300 hover:text-yellow-500 transition" data-star="5" aria-label="5 stars">★</button>
+                        </div>
+                        <input type="hidden" id="page-rating" name="rating" value="0">
+                        <p id="page-rating-err" class="form-error hidden">Please select a rating.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label text-gray-700">Your Name *</label>
+                            <input id="page-name" name="name" type="text" class="form-input" placeholder="e.g. Anjali Rajput" required>
+                            <p id="page-name-err" class="form-error hidden">Please enter your name.</p>
+                        </div>
+                        <div>
+                            <label class="form-label text-gray-700">Email *</label>
+                            <input id="page-email" name="email" type="email" class="form-input" placeholder="e.g. anjali@email.com" required>
+                            <p id="page-email-err" class="form-error hidden">Please enter a valid email.</p>
+                        </div>
+                        <div>
+                            <label class="form-label text-gray-700">Service Used</label>
+                            <select id="page-service" name="service" class="form-input text-gray-900" aria-label="Service used">
+                                <option value="">Select service (optional)</option>
+                                <option>ICU at Home</option>
+                                <option>Critical Care Nursing</option>
+                                <option>Elderly Care</option>
+                                <option>Equipment Rental</option>
+                                <option>Post-Op Care</option>
+                                <option>IV Therapy</option>
+                                <option>Telehealth</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="form-label text-gray-700">Your Review *</label>
+                        <textarea id="page-text" name="review" rows="5" class="form-input resize-y" placeholder="Please share your experience in detail..." required></textarea>
+                        <p id="page-text-err" class="form-error hidden">Please write at least 10 characters.</p>
+                    </div>
+
+                    <div class="mt-4 flex items-start gap-2">
+                        <input id="page-consent" type="checkbox" class="mt-1">
+                        <label for="page-consent" class="text-xs text-gray-500 leading-relaxed">
+                            I consent to publishing my name and feedback on the website after admin approval.
+                        </label>
+                    </div>
+                    <p id="page-consent-err" class="form-error hidden">Please provide consent to continue.</p>
+
+                    <button id="page-submit" type="submit" class="submit-btn mt-5">
+                        <span class="btn-text">Submit Feedback <i class="fas fa-paper-plane ml-2"></i></span>
+                        <span class="btn-loading hidden"><i class="fas fa-spinner fa-spin mr-2"></i> Submitting...</span>
+                    </button>
+                </form>
+
+                <div id="page-success" class="hidden text-center py-6">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-blue-700 to-pink-500 text-white flex items-center justify-center mb-4">
+                        <i class="fas fa-check text-xl"></i>
+                    </div>
+                    <h2 class="font-serif text-2xl text-gray-900">Thank You!</h2>
+                    <p class="text-gray-500 mt-2">Your feedback is submitted for admin review. It will appear on the website once approved.</p>
+                    <div class="mt-6 flex flex-wrap gap-3 justify-center">
+                        <a href="../index.html" class="btn-outline px-5 py-2.5"><i class="fas fa-arrow-left mr-2"></i>Back to Home</a>
+                        <button type="button" onclick="resetFeedbackForm()" class="btn-primary px-5 py-2.5"><i class="fas fa-redo mr-2"></i>Submit Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-root"></div>
+    <div id="whatsapp-root"></div>
+    <div id="chatbot-root"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/accessibility.js"></script>
+    <script src="../js/feedback-page.js"></script>
+    <script>
+        initSharedComponents('feedback');
+        initFeedbackPage();
+    </script>
+</body>
+</html>
+
+

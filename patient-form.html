@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Patient Intake Form | Prashi Care</title>
+    <meta name="description" content="New patient registration and medical history form for Prashi Care home nursing services in Mumbai.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/shared.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; color: #1f2937; background: #f9fafb; }
+
+        /* Screen styles */
+        .page-wrapper { max-width: 860px; margin: 2rem auto; padding: 0 1rem 4rem; }
+        .top-bar { background: linear-gradient(to right, #1e40af, #ec4899); color: white; border-radius: 1rem; padding: 2rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+        .top-bar h1 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; font-weight: 700; }
+        .top-bar p { font-size: 0.85rem; opacity: 0.85; margin-top: 0.25rem; }
+        .print-btn { background: white; color: #1e40af; font-weight: 700; border: none; padding: 0.6rem 1.4rem; border-radius: 9999px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; transition: box-shadow 0.2s; }
+        .print-btn:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+
+        .form-card { background: white; border-radius: 1rem; border: 1px solid #e5e7eb; padding: 1.75rem; margin-bottom: 1.5rem; }
+        .section-heading { font-family: 'DM Serif Display', serif; font-size: 1.1rem; font-weight: 700; color: #1e40af; margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 2px solid #eff6ff; display: flex; align-items: center; gap: 0.5rem; }
+        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .field-grid.col3 { grid-template-columns: 1fr 1fr 1fr; }
+        .field-grid.col1 { grid-template-columns: 1fr; }
+        @media(max-width:600px){ .field-grid, .field-grid.col3 { grid-template-columns: 1fr; } }
+
+        .field { display: flex; flex-direction: column; }
+        .field label { font-size: 0.75rem; font-weight: 700; color: #6b7280; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.35rem; }
+        .field input, .field select, .field textarea {
+            padding: 0.6rem 0.75rem; border: 1.5px solid #d1d5db; border-radius: 0.5rem;
+            font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: #1f2937;
+            transition: border-color 0.2s; outline: none;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: #1e40af; }
+        .field textarea { resize: vertical; min-height: 80px; }
+
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+        .checkbox-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+        .checkbox-item input { width: 16px; height: 16px; cursor: pointer; }
+        .other-condition-wrap { display: none; margin-top: 0.85rem; max-width: 420px; }
+
+        .consent-box { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.25rem; font-size: 0.82rem; color: #4b5563; line-height: 1.7; }
+        .sign-row { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+
+        .footer-note { text-align: center; font-size: 0.75rem; color: #9ca3af; margin-top: 2rem; }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            body { background: white; font-size: 11pt; }
+            .page-wrapper { margin: 0; padding: 0; max-width: 100%; }
+            .top-bar { border-radius: 0; background: #1e40af !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-btn, .no-print { display: none !important; }
+            .form-card { break-inside: avoid; border: 1px solid #ccc; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1rem; }
+            .section-heading { font-size: 1rem; }
+            .field input, .field select, .field textarea { border: 1px solid #999; }
+            @page { margin: 1.5cm; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div>
+            <h1>New Patient Intake Form</h1>
+            <p>Prashi Care — Home Healthcare, Mumbai &amp; Palghar, Thane | +91 73871 24518</p>
+        </div>
+        <button class="print-btn no-print" onclick="window.print()">
+            <i class="fas fa-print mr-1"></i> Print / Download PDF
+        </button>
+    </div>
+
+    <!-- SECTION 1 — Patient Details -->
+    <div class="form-card">
+        <h2 class="section-heading"><i class="fas fa-user"></i> Patient Information</h2>
+        <div class="field-grid">
+            <div class="field"><label>Full Name *</label><input type="text" aria-label="Full Name" placeholder="Patient's full name"></div>
+            <div class="field"><label>Date of Birth *</label><input type="date" aria-label="Date of Birth"></div>
+            <div class="field"><label>Age</label><input type="number" placeholder="e.g. 65"></div>
+            <div class="field"><label for="pf-gender">Gender *</label>
+                <select id="pf-gender" name="gender" aria-label="Gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+            </div>
+            <div class="field"><label>Blood Group</label><input type="text" placeholder="e.g. B+"></div>
+            <div class="field"><label>Aadhaar / ID Number</label><input type="text" placeholder="For records (optional)"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 2 — Contact & Address -->
+    <div class="form-card">
+        <h2 class="section-heading"><i class="fas fa-location-dot"></i> Contact & Address</h2>
+        <div class="field-grid">
+            <div class="field"><label>Primary Phone *</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+            <div class="field"><label>Alternate Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        </div>
+        <div class="field-grid col1" style="margin-top:1.25rem">
+            <div class="field"><label>Full Address (Flat, Building, Street) *</label><input type="text" placeholder="Flat 4B, Sunrise Apartments, MG Road"></div>
+        </div>
+        <div class="field-grid col3" style="margin-top:1.25rem">
+            <div class="field"><label>Area / Locality *</label><input type="text" placeholder="e.g. Baner"></div>
+            <div class="field"><label>City *</label><input type="text" placeholder="e.g. Mumbai"></div>
+            <div class="field"><label>PIN Code</label><input type="text" placeholder="e.g. 411045"></div>
+        </div>
+        <div class="field-grid" style="margin-top:1.25rem">
+            <div class="field"><label>Nearest Landmark</label><input type="text" placeholder="Near the big Masjid, etc."></div>
+            <div class="field"><label>Google Maps Link (if available)</label><input type="url" placeholder="maps.app.goo.gl/..."></div>
+        </div>
+    </div>
+
+    <!-- SECTION 3 — Emergency Contact -->
+    <div class="form-card">
+        <h2 class="section-heading"><i class="fas fa-phone-volume"></i> Emergency / Family Contact</h2>
+        <div class="field-grid">
+            <div class="field"><label>Contact Name *</label><input type="text" placeholder="Full name"></div>
+            <div class="field"><label>Relationship *</label><input type="text" placeholder="e.g. Son, Daughter, Spouse"></div>
+            <div class="field"><label>Phone *</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+            <div class="field"><label>WhatsApp Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 4 — Medical History -->
+    <div class="form-card">
+        <h2 class="section-heading"><i class="fas fa-file-medical"></i> Medical History & Diagnosis</h2>
+        <div class="field-grid col1">
+            <div class="field"><label>Current Diagnosis / Reason for Care *</label><textarea placeholder="e.g. Post-CABG recovery, ventilator-dependent COPD, stroke with paralysis..."></textarea></div>
+        </div>
+        <div style="margin-top:1.25rem">
+            <label style="font-size:0.75rem;font-weight:700;color:#6b7280;letter-spacing:0.04em;text-transform:uppercase;display:block;margin-bottom:0.6rem;">Known Medical Conditions (check all that apply)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Diabetes">Diabetes</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Hypertension">Hypertension</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Cardiac Disease">Cardiac Disease</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="COPD / Asthma">COPD / Asthma</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Stroke / Paralysis">Stroke / Paralysis</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Renal Disease">Renal Disease</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Cancer">Cancer</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Dementia / Alzheimer's">Dementia / Alzheimer's</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Thyroid Disorder">Thyroid Disorder</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Liver Disease">Liver Disease</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Seizure Disorder">Seizure Disorder</label>
+                <label class="checkbox-item"><input type="checkbox" name="known_conditions[]" value="Osteoporosis">Osteoporosis</label>
+                <label class="checkbox-item"><input type="checkbox" id="known-condition-other" name="known_conditions[]" value="Other">Other</label>
+            </div>
+            <div class="other-condition-wrap" id="other-condition-wrap">
+                <div class="field">
+                    <label for="known-condition-other-input">Please Specify Other Condition</label>
+                    <input id="known-condition-other-input" type="text" placeholder="e.g. Parkinson's Disease">
+                </div>
+            </div>
+        </div>
+        <div class="field-grid" style="margin-top:1.25rem">
+            <div class="field"><label>Allergies (Medications / Foods)</label><textarea placeholder="List all known allergies..." style="min-height:60px"></textarea></div>
+            <div class="field"><label>Current Medications</label><textarea placeholder="Name, dose, and frequency of each medication..." style="min-height:60px"></textarea></div>
+        </div>
+        <div class="field-grid col3" style="margin-top:1.25rem">
+            <div class="field"><label>Recent Surgery (if any)</label><input type="text" placeholder="e.g. CABG on 12 May 2026"></div>
+            <div class="field"><label>Attending Doctor</label><input type="text" placeholder="Dr. Sharma, Jehangir Hospital"></div>
+            <div class="field"><label>Doctor's Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 5 — Care Requirements -->
+    <div class="form-card">
+        <h2 class="section-heading"><i class="fas fa-stethoscope"></i> Care Requirements</h2>
+        <div style="margin-bottom:1.25rem">
+            <label style="font-size:0.75rem;font-weight:700;color:#6b7280;letter-spacing:0.04em;text-transform:uppercase;display:block;margin-bottom:0.6rem;">Services Required (check all that apply)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox">ICU Setup at Home</label>
+                <label class="checkbox-item"><input type="checkbox">Ventilator Management</label>
+                <label class="checkbox-item"><input type="checkbox">Critical Care Nursing (24hr)</label>
+                <label class="checkbox-item"><input type="checkbox">Critical Care Nursing (12hr)</label>
+                <label class="checkbox-item"><input type="checkbox">Elderly / Companion Care</label>
+                <label class="checkbox-item"><input type="checkbox">Post-Operative Care</label>
+                <label class="checkbox-item"><input type="checkbox">Wound Dressing</label>
+                <label class="checkbox-item"><input type="checkbox">IV Therapy</label>
+                <label class="checkbox-item"><input type="checkbox">Medication Management</label>
+                <label class="checkbox-item"><input type="checkbox">Physiotherapy (coordination)</label>
+                <label class="checkbox-item"><input type="checkbox">Oxygen Concentrator Rental</label>
+                <label class="checkbox-item"><input type="checkbox">Hospital Bed Rental</label>
+                <label class="checkbox-item"><input type="checkbox">Ryles Tube / Urinary Catheter Care</label>
+                <label class="checkbox-item"><input type="checkbox">Suction / Tracheostomy Care</label>
+            </div>
+        </div>
+        <div class="field-grid col3">
+            <div class="field"><label>Care Start Date</label><input type="date" aria-label="Care Start Date"></div>
+            <div class="field"><label for="pf-shift">Shift Preference</label>
+                <select id="pf-shift" name="shift_preference" aria-label="Shift Preference"><option value="">Select</option><option>Day (8hr)</option><option>Night (8hr)</option><option>12hr</option><option>24hr</option><option>Flexible</option></select>
+            </div>
+            <div class="field"><label>Estimated Duration</label>
+                <select id="pf-duration" name="estimated_duration" aria-label="Estimated Duration"><option value="">Select</option><option>1–3 days</option><option>1 week</option><option>2–4 weeks</option><option>1–3 months</option><option>Long-term / Ongoing</option></select>
+            </div>
+        </div>
+        <div class="field-grid col1" style="margin-top:1.25rem">
+            <div class="field"><label>Special Instructions / Additional Notes</label><textarea placeholder="Any special requirements, access notes, family preferences, or important care information..." style="min-height:80px"></textarea></div>
+        </div>
+    </div>
+
+    <!-- SECTION 6 — Insurance -->
+    <div class="form-card">
+        <h2 class="section-heading"><i class="fas fa-shield-halved"></i> Insurance Information (Optional)</h2>
+        <div class="field-grid">
+            <div class="field"><label>Insurance Provider</label><input type="text" placeholder="e.g. Star Health, HDFC Ergo"></div>
+            <div class="field"><label>Policy Number</label><input type="text" placeholder="Policy / Member ID"></div>
+            <div class="field"><label>TPA Name (if any)</label><input type="text" placeholder="e.g. Medi Assist"></div>
+            <div class="field"><label>Policy Holder Name</label><input type="text" placeholder="Name on the policy"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 7 — Consent -->
+    <div class="form-card">
+        <h2 class="section-heading"><i class="fas fa-pen-to-square"></i> Consent & Declaration</h2>
+        <div class="consent-box">
+            <p><strong>I / We hereby consent to the following:</strong></p>
+            <p style="margin-top:0.75rem">1. I authorise Prashi Care nursing staff to provide the care services requested above to the patient named in this form.</p>
+            <p>2. I confirm that the medical information provided above is accurate and complete to the best of my knowledge.</p>
+            <p>3. I understand that Prashi Care nurses provide supportive care under the guidance of the patient's treating physician, and are not a substitute for emergency hospital care when required.</p>
+            <p>4. I consent to Prashi Care storing this information for the purpose of care coordination, and confirm I have read the <a href="privacy.html" style="color:#1e40af;text-decoration:underline;">Privacy Policy</a>.</p>
+            <p>5. I understand that Prashi Care has a 4-hour cancellation policy for same-day services.</p>
+            <div class="sign-row">
+                <div class="field"><label>Signature of Family Member / Guardian *</label>
+                    <div style="height:60px;border:1.5px dashed #d1d5db;border-radius:0.5rem;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:0.8rem;">Sign here</div>
+                </div>
+                <div class="field"><label>Date *</label><input type="date" aria-label="Signature Date"></div>
+            </div>
+            <div class="field-grid" style="margin-top:1.25rem">
+                <div class="field"><label>Name of Person Signing *</label><input type="text" placeholder="Full name"></div>
+                <div class="field"><label>Relationship to Patient *</label><input type="text" placeholder="e.g. Son, Daughter"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOR OFFICE USE -->
+    <div class="form-card" style="border:2px dashed #e5e7eb;background:#fafafa;">
+        <h2 class="section-heading" style="color:#9ca3af;"><i class="fas fa-lock"></i> For Office Use Only</h2>
+        <div class="field-grid col3">
+            <div class="field"><label>Patient ID</label><input type="text" placeholder="PC-2026-___"></div>
+            <div class="field"><label>Assigned Nurse</label><input type="text" aria-label="Assigned Nurse" placeholder="Nurse name"></div>
+            <div class="field"><label>Care Coordinator</label><input type="text" aria-label="Care Coordinator" placeholder="Coordinator name"></div>
+            <div class="field"><label>Date of Intake</label><input type="date" aria-label="Date of Intake"></div>
+            <div class="field"><label>First Service Date</label><input type="date" aria-label="First Service Date"></div>
+            <div class="field"><label for="pf-intake-status">Intake Status</label>
+                <select id="pf-intake-status" name="intake_status" aria-label="Intake Status"><option>Pending</option><option>Active</option><option>On Hold</option></select>
+            </div>
+        </div>
+        <div class="field" style="margin-top:1rem">
+            <label>Internal Notes</label>
+            <textarea style="min-height:60px" placeholder="Internal notes for care team only..."></textarea>
+        </div>
+    </div>
+
+    <p class="footer-note">Prashi Care &middot; +91 73871 24518 &middot; prashicare@gmail.com &middot; Palghar, Thane, Maharashtra<br>
+    This form is confidential. Treated in accordance with our <a href="privacy.html">Privacy Policy</a>.</p>
+
+</div>
+<script>
+    (function () {
+        var otherCheckbox = document.getElementById('known-condition-other');
+        var otherWrap = document.getElementById('other-condition-wrap');
+        var otherInput = document.getElementById('known-condition-other-input');
+        if (!otherCheckbox || !otherWrap || !otherInput) return;
+
+        function syncOtherCondition() {
+            if (otherCheckbox.checked) {
+                otherWrap.style.display = 'block';
+                var customValue = otherInput.value.trim();
+                otherCheckbox.value = customValue ? customValue : 'Other';
+            } else {
+                otherWrap.style.display = 'none';
+                otherInput.value = '';
+                otherCheckbox.value = 'Other';
+            }
+        }
+
+        otherCheckbox.addEventListener('change', syncOtherCondition);
+        otherInput.addEventListener('input', syncOtherCondition);
+    })();
+</script>
+</body>
+</html>

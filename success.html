@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Prashi Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/shared.css">
+    <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .text-gradient {
+            background: linear-gradient(to right, #1e40af, #ec4899);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .check-ring {
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0; transform: scale(0.5);
+        }
+        @keyframes popIn { to { opacity:1; transform:scale(1); } }
+        .step { display:flex; align-items:flex-start; gap:0.75rem; text-align:left; }
+        .step-dot { width:28px; height:28px; border-radius:50%; background:#eff6ff; border:2px solid #bfdbfe; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.75rem; font-weight:700; color:#1e40af; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-pink-50 min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-10 text-center">
+
+        <!-- Check Icon -->
+        <div class="check-ring w-24 h-24 bg-gradient-to-br from-blue-100 to-pink-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <div class="w-16 h-16 bg-gradient-to-br from-prashiBlue to-prashiPink rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#1e40af,#ec4899)">
+                <i class="fas fa-check text-white text-2xl"></i>
+            </div>
+        </div>
+
+        <h1 class="font-serif text-3xl font-bold text-gray-900 mb-2" style="font-family:'DM Serif Display',serif">
+            Request Sent!
+        </h1>
+        <p class="text-gray-500 mb-8 leading-relaxed">Thank you for trusting Prashi Care. Our care coordinator will call you within <strong class="text-gray-700">15 minutes</strong>.</p>
+
+        <!-- What Happens Next -->
+        <div class="bg-gray-50 rounded-2xl p-5 mb-8 text-left space-y-4">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">What happens next</p>
+            <div class="step">
+                <div class="step-dot">1</div>
+                <div><p class="font-semibold text-gray-800 text-sm">We call you</p><p class="text-xs text-gray-500">Our coordinator calls within 15 minutes to understand your needs.</p></div>
+            </div>
+            <div class="step">
+                <div class="step-dot">2</div>
+                <div><p class="font-semibold text-gray-800 text-sm">Custom care plan</p><p class="text-xs text-gray-500">We create a personalised service plan and transparent cost estimate.</p></div>
+            </div>
+            <div class="step">
+                <div class="step-dot">3</div>
+                <div><p class="font-semibold text-gray-800 text-sm">Care begins</p><p class="text-xs text-gray-500">Our trained team arrives with all necessary equipment. Same day in most cases.</p></div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col gap-3">
+            <a href="tel:+917387124518" class="flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-white" style="background:linear-gradient(to right,#1e40af,#ec4899)">
+                <i class="fas fa-phone"></i> Call Us Now: +91 73871 24518
+            </a>
+            <a href="https://wa.me/917387124518" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-white bg-green-500 hover:bg-green-600 transition">
+                <i class="fab fa-whatsapp text-lg"></i> WhatsApp Us
+            </a>
+            <a href="../index.html" class="text-sm text-gray-400 hover:text-gray-600 transition mt-1">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
